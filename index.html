@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Professional Safety Training &amp; Consultancy — Certified HSE Training</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#14181D;
+    --ink-soft:#1E252C;
+    --paper:#EEF2F1;
+    --paper-dim:#E2E8E6;
+    --white:#FFFFFF;
+    --amber:#E8A33D;
+    --amber-dark:#C7852A;
+    --teal:#1F6F78;
+    --teal-dark:#164F56;
+    --steel:#3A4750;
+    --steel-soft:#6B7680;
+    --line: rgba(20,24,29,0.12);
+    --line-light: rgba(255,255,255,0.14);
+    --radius: 2px;
+    --disp: 'Archivo Black', 'IBM Plex Sans', sans-serif;
+    --body: 'IBM Plex Sans', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+  body{
+    margin:0;
+    font-family:var(--body);
+    color:var(--ink);
+    background:var(--paper);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%; display:block;}
+  a{color:inherit; text-decoration:none;}
+  ul{margin:0; padding:0; list-style:none;}
+  button{font-family:inherit; cursor:pointer;}
+  h1,h2,h3{margin:0; font-family:var(--disp); font-weight:400; letter-spacing:-0.01em; line-height:1.05;}
+  p{margin:0;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 24px;}
+  .eyebrow{
+    font-family:var(--mono); font-size:12px; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--teal-dark); display:flex; align-items:center; gap:10px; margin-bottom:14px;
+  }
+  .eyebrow::before{content:''; width:22px; height:2px; background:var(--amber); display:inline-block;}
+  :focus-visible{ outline:3px solid var(--teal); outline-offset:2px; }
+
+  /* ===== STAMP SIGNATURE ELEMENT ===== */
+  .stamp{
+    width:96px; height:96px; border-radius:50%;
+    border:2px dashed var(--amber);
+    display:flex; align-items:center; justify-content:center;
+    position:relative; flex-shrink:0;
+  }
+  .stamp .stamp-inner{
+    width:76px; height:76px; border-radius:50%;
+    border:1px solid var(--amber-dark);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    font-family:var(--mono); text-transform:uppercase; text-align:center;
+  }
+  .stamp .stamp-inner b{ font-size:11px; letter-spacing:0.08em; color:var(--ink);}
+  .stamp .stamp-inner span{ font-size:8px; letter-spacing:0.12em; color:var(--steel-soft); margin-top:2px;}
+
+  /* ===== TOP BAR ===== */
+  .topbar{ background:var(--ink); color:var(--white); font-family:var(--mono); font-size:12px;}
+  .topbar .wrap{ display:flex; justify-content:space-between; align-items:center; height:38px; flex-wrap:wrap; gap:6px;}
+  .topbar-links{ display:flex; gap:22px; }
+  .topbar a:hover{ color:var(--amber); }
+  .topbar-tag{ color:var(--amber); letter-spacing:0.08em;}
+
+  /* ===== HEADER / NAV ===== */
+  header.site{
+    position:sticky; top:0; z-index:50; background:var(--white);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-row{ display:flex; align-items:center; justify-content:space-between; height:76px; gap:24px;}
+  .logo{ display:flex; align-items:center; gap:10px; font-family:var(--disp); font-size:17px; letter-spacing:0; }
+  .logo .mark{
+    width:38px; height:38px; border-radius:50%; background:var(--ink);
+    display:flex; align-items:center; justify-content:center; color:var(--amber);
+    font-family:var(--mono); font-weight:600; font-size:13px; flex-shrink:0;
+  }
+  .logo .name-block{ display:flex; flex-direction:column; line-height:1.15;}
+  .logo .name-block small{ font-family:var(--mono); font-size:10px; letter-spacing:0.14em; color:var(--steel-soft); text-transform:uppercase; font-weight:600;}
+  nav.primary{ display:flex; align-items:center; gap:2px;}
+  nav.primary > ul{ display:flex; align-items:stretch; gap:2px;}
+  nav.primary > ul > li{ position:relative; display:flex; align-items:center;}
+  nav.primary > ul > li > a{
+    font-size:14px; font-weight:600; padding:10px 14px; color:var(--ink); border-radius:var(--radius);
+    display:flex; align-items:center; gap:6px;
+  }
+  nav.primary > ul > li > a:hover{ color:var(--teal-dark); background:var(--paper);}
+  nav.primary .caret{ font-size:10px; margin-top:1px; }
+  .dropdown{
+    position:absolute; top:100%; left:0; min-width:260px; background:var(--white);
+    border:1px solid var(--line); box-shadow:0 18px 40px rgba(20,24,29,0.14);
+    padding:10px; opacity:0; visibility:hidden; transform:translateY(6px);
+    transition:opacity .16s ease, transform .16s ease, visibility .16s;
+  }
+  nav.primary > ul > li:hover .dropdown,
+  nav.primary > ul > li:focus-within .dropdown{ opacity:1; visibility:visible; transform:translateY(0);}
+  .dropdown a{ display:flex; justify-content:space-between; gap:10px; padding:9px 12px; font-size:13.5px; font-weight:500; border-radius:var(--radius);}
+  .dropdown a:hover{ background:var(--paper); color:var(--teal-dark);}
+  .dropdown a .tag{ font-family:var(--mono); font-size:10px; color:var(--amber-dark); letter-spacing:0.06em;}
+  .cta-header{ display:flex; align-items:center; gap:14px;}
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    font-weight:700; font-size:13.5px; padding:12px 22px; border-radius:var(--radius);
+    border:1px solid transparent; white-space:nowrap; transition:transform .15s ease, background .15s ease, border-color .15s ease;
+  }
+  .btn:hover{ transform:translateY(-2px);}
+  .btn-amber{ background:var(--amber); color:var(--ink);}
+  .btn-amber:hover{ background:var(--amber-dark);}
+  .btn-outline{ border-color:var(--ink); color:var(--ink); background:transparent;}
+  .btn-outline:hover{ background:var(--ink); color:var(--white);}
+  .btn-outline-light{ border-color:var(--line-light); color:var(--white); background:transparent;}
+  .btn-outline-light:hover{ background:var(--white); color:var(--ink);}
+  .btn-teal{ background:var(--teal); color:var(--white);}
+  .btn-teal:hover{ background:var(--teal-dark);}
+  .menu-toggle{ display:none; background:none; border:2px solid var(--ink); padding:8px 10px; border-radius:var(--radius);}
+  .menu-toggle span{ display:block; width:20px; height:2px; background:var(--ink); margin:4px 0;}
+
+  /* ===== HERO ===== */
+  .hero{
+    background:var(--ink); color:var(--white); position:relative; overflow:hidden;
+    background-image:
+      repeating-linear-gradient(135deg, rgba(232,163,61,0.05) 0 2px, transparent 2px 26px);
+  }
+  .hero .wrap{ padding:76px 24px 60px; display:grid; grid-template-columns:1.1fr 0.9fr; gap:50px; align-items:center;}
+  .hero h1{ font-size:clamp(34px,4.6vw,58px); margin:18px 0 22px;}
+  .hero h1 em{ font-style:normal; color:var(--amber);}
+  .hero p.lede{ font-size:17px; color:#C7CFD3; max-width:52ch; margin-bottom:32px;}
+  .hero-ctas{ display:flex; gap:14px; flex-wrap:wrap; margin-bottom:40px;}
+  .hero-stats{ display:flex; gap:0; border-top:1px solid var(--line-light); padding-top:22px; flex-wrap:wrap;}
+  .hero-stats .stat{ padding-right:34px; margin-right:34px; border-right:1px solid var(--line-light);}
+  .hero-stats .stat:last-child{ border-right:none; margin-right:0; padding-right:0;}
+  .hero-stats .stat b{ font-family:var(--mono); font-size:26px; display:block; color:var(--amber);}
+  .hero-stats .stat span{ font-size:12px; color:#9AA5AB; text-transform:uppercase; letter-spacing:0.06em;}
+  .hero-visual{ position:relative; display:flex; align-items:center; justify-content:center;}
+  .cert-card{
+    background:var(--white); color:var(--ink); border-radius:var(--radius); padding:26px;
+    width:100%; max-width:340px; box-shadow:0 30px 60px rgba(0,0,0,0.35); position:relative;
+  }
+  .cert-card .top-row{ display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:20px;}
+  .cert-card .top-row .stamp{ width:64px; height:64px;}
+  .cert-card .top-row .stamp .stamp-inner{ width:50px; height:50px;}
+  .cert-card .top-row .stamp .stamp-inner b{ font-size:8px;}
+  .cert-card .top-row .stamp .stamp-inner span{ font-size:6px;}
+  .cert-card h3{ font-family:var(--body); font-weight:700; font-size:18px; margin-bottom:6px;}
+  .cert-card .cert-meta{ font-family:var(--mono); font-size:11px; color:var(--steel-soft); margin-bottom:18px;}
+  .cert-card .cert-bar{ height:6px; background:var(--paper-dim); border-radius:4px; overflow:hidden; margin-bottom:8px;}
+  .cert-card .cert-bar i{ display:block; height:100%; width:82%; background:var(--teal);}
+  .cert-card .cert-foot{ font-size:11px; color:var(--steel-soft); display:flex; justify-content:space-between; font-family:var(--mono);}
+  .float-badge{
+    position:absolute; background:var(--amber); color:var(--ink); font-family:var(--mono);
+    font-size:11px; font-weight:700; padding:9px 14px; border-radius:3px; box-shadow:0 12px 24px rgba(0,0,0,0.25);
+  }
+  .float-badge.b1{ top:-14px; right:-10px;}
+  .float-badge.b2{ bottom:20px; left:-24px; background:var(--teal); color:var(--white);}
+
+  /* ===== PARTNER STRIP ===== */
+  .partners{ background:var(--white); border-bottom:1px solid var(--line);}
+  .partners .wrap{ padding:22px 24px; display:flex; align-items:center; gap:30px; flex-wrap:wrap; justify-content:space-between;}
+  .partners .label{ font-family:var(--mono); font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--steel-soft); flex-shrink:0;}
+  .partner-logos{ display:flex; gap:28px; flex-wrap:wrap; align-items:center;}
+  .partner-logos span{ font-family:var(--disp); font-size:15px; color:var(--steel); letter-spacing:0.02em; opacity:0.65;}
+
+  /* ===== SECTION GENERIC ===== */
+  section{ padding:80px 0;}
+  .section-head{ display:flex; justify-content:space-between; align-items:flex-end; gap:24px; margin-bottom:44px; flex-wrap:wrap;}
+  .section-head h2{ font-size:clamp(26px,3.4vw,38px);}
+  .section-head p{ color:var(--steel-soft); max-width:46ch; font-size:15px;}
+
+  /* ===== COURSE FILTERS ===== */
+  .filters{ display:flex; gap:10px; flex-wrap:wrap; margin-bottom:34px;}
+  .filter-btn{
+    font-family:var(--mono); font-size:12px; letter-spacing:0.04em; text-transform:uppercase;
+    padding:9px 16px; border:1px solid var(--line); background:var(--white); color:var(--steel); border-radius:20px;
+    transition:all .15s ease;
+  }
+  .filter-btn:hover{ border-color:var(--teal);}
+  .filter-btn.active{ background:var(--ink); color:var(--white); border-color:var(--ink);}
+
+  .course-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+  .course-card{
+    background:var(--white); border:1px solid var(--line); border-radius:var(--radius);
+    padding:24px; display:flex; flex-direction:column; gap:14px; position:relative;
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .course-card:hover{ transform:translateY(-4px); box-shadow:0 20px 40px rgba(20,24,29,0.10);}
+  .course-card .badge-row{ display:flex; justify-content:space-between; align-items:flex-start;}
+  .provider-pill{
+    font-family:var(--mono); font-size:10.5px; letter-spacing:0.06em; text-transform:uppercase;
+    background:var(--paper); color:var(--teal-dark); padding:5px 10px; border-radius:20px; font-weight:600;
+  }
+  .seal{
+    width:34px; height:34px; border-radius:50%; border:1.5px dashed var(--amber-dark);
+    display:flex; align-items:center; justify-content:center; font-family:var(--mono); font-size:9px; color:var(--amber-dark); flex-shrink:0;
+  }
+  .course-card h3{ font-family:var(--body); font-weight:700; font-size:17px; line-height:1.3;}
+  .course-meta{ display:flex; gap:16px; font-family:var(--mono); font-size:11.5px; color:var(--steel-soft); border-top:1px solid var(--line); padding-top:12px;}
+  .course-meta span{ display:flex; align-items:center; gap:5px;}
+  .course-card .go{
+    margin-top:auto; font-weight:700; font-size:13px; color:var(--ink); display:flex; align-items:center; gap:6px;
+  }
+  .course-card .go::after{ content:'→'; transition:transform .15s ease;}
+  .course-card:hover .go::after{ transform:translateX(4px);}
+  .show-more-wrap{ text-align:center; margin-top:38px;}
+
+  /* ===== TRAIN AT LOCATION ===== */
+  .onsite{ background:var(--teal); color:var(--white);}
+  .onsite .grid{ display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center;}
+  .onsite h2{ font-size:clamp(26px,3.4vw,36px); margin-bottom:18px;}
+  .onsite p.lede{ color:#D6E7E9; font-size:15.5px; max-width:48ch; margin-bottom:28px;}
+  .benefit-grid{ display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  .benefit{
+    border:1px solid var(--line-light); padding:18px; border-radius:var(--radius);
+    display:flex; gap:12px; align-items:flex-start;
+  }
+  .benefit .num{ font-family:var(--mono); font-size:12px; color:var(--amber); flex-shrink:0;}
+  .benefit b{ display:block; font-size:14.5px; margin-bottom:4px;}
+  .benefit span{ font-size:12.5px; color:#C3D6D8;}
+
+  /* ===== PROCESS ===== */
+  .process-strip{ display:flex; gap:0; border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; background:var(--white);}
+  .process-step{ flex:1; padding:26px 22px; border-right:1px solid var(--line); position:relative;}
+  .process-step:last-child{ border-right:none;}
+  .process-step .step-tag{ font-family:var(--mono); font-size:11px; color:var(--amber-dark); letter-spacing:0.08em; margin-bottom:10px; display:block;}
+  .process-step h4{ font-family:var(--body); font-weight:700; font-size:15px; margin-bottom:6px;}
+  .process-step p{ font-size:13px; color:var(--steel-soft); line-height:1.5;}
+
+  /* ===== TESTIMONIALS ===== */
+  .testimonials{ background:var(--ink); color:var(--white);}
+  .test-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+  .test-card{ background:var(--ink-soft); border:1px solid var(--line-light); padding:26px; border-radius:var(--radius);}
+  .test-card .quote-mark{ font-family:var(--disp); font-size:34px; color:var(--amber); line-height:1; margin-bottom:10px;}
+  .test-card p{ font-size:14.5px; color:#D3D9DB; margin-bottom:20px; line-height:1.6;}
+  .test-person{ display:flex; align-items:center; gap:12px; border-top:1px solid var(--line-light); padding-top:16px;}
+  .avatar{ width:38px; height:38px; border-radius:50%; background:var(--teal); display:flex; align-items:center; justify-content:center; font-family:var(--mono); font-size:12px; font-weight:700; flex-shrink:0;}
+  .test-person b{ font-size:13.5px; display:block;}
+  .test-person span{ font-size:11.5px; color:#8F999E; font-family:var(--mono);}
+
+  /* ===== BLOG ===== */
+  .blog-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+  .blog-card{ background:var(--white); border:1px solid var(--line); overflow:hidden; border-radius:var(--radius);}
+  .blog-thumb{ height:150px; background:linear-gradient(135deg,var(--teal),var(--ink)); position:relative;}
+  .blog-thumb .blog-cat{ position:absolute; bottom:12px; left:12px; font-family:var(--mono); font-size:10px; text-transform:uppercase; letter-spacing:0.08em; background:var(--amber); color:var(--ink); padding:5px 10px; border-radius:20px; font-weight:700;}
+  .blog-body{ padding:20px;}
+  .blog-body .date{ font-family:var(--mono); font-size:11px; color:var(--steel-soft); margin-bottom:8px; display:block;}
+  .blog-body h3{ font-family:var(--body); font-weight:700; font-size:15.5px; line-height:1.4;}
+
+  /* ===== REGISTRATION FORM ===== */
+  .reg-section{ background:var(--white); border-top:1px solid var(--line);}
+  .reg-grid{ display:grid; grid-template-columns:0.9fr 1.1fr; gap:56px; align-items:start;}
+  .reg-side .stamp{ margin-bottom:22px;}
+  .reg-side h2{ font-size:clamp(26px,3.2vw,34px); margin-bottom:16px;}
+  .reg-side p{ font-size:15px; color:var(--steel); line-height:1.7; margin-bottom:26px;}
+  .reg-contact-list{ display:flex; flex-direction:column; gap:16px;}
+  .reg-contact-item{ display:flex; gap:14px; align-items:flex-start; font-size:14px;}
+  .reg-contact-item .ic{ width:38px; height:38px; border-radius:50%; background:var(--paper); display:flex; align-items:center; justify-content:center; flex-shrink:0; font-size:16px;}
+  .reg-contact-item b{ display:block; font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:0.06em; color:var(--steel-soft); margin-bottom:3px;}
+  .reg-contact-item span, .reg-contact-item a{ font-size:14.5px; color:var(--ink); font-weight:600;}
+  .reg-form-card{ background:var(--paper); border:1px solid var(--line); border-radius:var(--radius); padding:32px;}
+  .form-row{ display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px;}
+  .form-field{ display:flex; flex-direction:column; gap:7px;}
+  .form-field.full{ grid-column:1 / -1;}
+  .form-field label{ font-family:var(--mono); font-size:11.5px; letter-spacing:0.04em; text-transform:uppercase; color:var(--steel);}
+  .form-field input, .form-field select, .form-field textarea{
+    font-family:var(--body); font-size:14.5px; padding:12px 14px; border:1px solid var(--line);
+    border-radius:var(--radius); background:var(--white); color:var(--ink); width:100%;
+  }
+  .form-field input:focus, .form-field select:focus, .form-field textarea:focus{ border-color:var(--teal); outline:none;}
+  .form-field textarea{ resize:vertical; min-height:90px;}
+  .form-honeypot{ position:absolute; left:-9999px; opacity:0;}
+  .form-submit-row{ display:flex; align-items:center; gap:16px; margin-top:6px; flex-wrap:wrap;}
+  .form-note{ font-size:12px; color:var(--steel-soft);}
+  @media (max-width:900px){
+    .reg-grid{ grid-template-columns:1fr;}
+    .form-row{ grid-template-columns:1fr;}
+  }
+
+  /* ===== CTA BAND ===== */
+  .cta-band{ background:var(--amber); }
+  .cta-band .wrap{ display:flex; justify-content:space-between; align-items:center; gap:24px; flex-wrap:wrap; padding:50px 24px;}
+  .cta-band h2{ font-size:clamp(24px,3vw,32px); color:var(--ink); max-width:20ch;}
+  .cta-band-actions{ display:flex; gap:14px; flex-wrap:wrap;}
+
+  /* ===== FOOTER ===== */
+  footer{ background:var(--ink-soft); color:#B9C1C4; padding:64px 0 0;}
+  .footer-grid{ display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:40px; padding-bottom:50px; border-bottom:1px solid var(--line-light);}
+  .footer-grid h5{ font-family:var(--mono); font-size:11.5px; letter-spacing:0.1em; text-transform:uppercase; color:var(--white); margin-bottom:18px;}
+  .footer-grid li{ margin-bottom:11px; font-size:13.5px;}
+  .footer-grid li a:hover{ color:var(--amber);}
+  .footer-about p{ font-size:13.5px; line-height:1.7; margin:16px 0 20px; color:#9AA5AB;}
+  .footer-logo{ display:flex; align-items:center; gap:10px; font-family:var(--disp); font-size:16px; color:var(--white);}
+  .footer-social{ display:flex; gap:10px;}
+  .footer-social a{ width:34px; height:34px; border:1px solid var(--line-light); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:12px; font-family:var(--mono);}
+  .footer-social a:hover{ background:var(--amber); color:var(--ink); border-color:var(--amber);}
+  .footer-bottom{ display:flex; justify-content:space-between; align-items:center; padding:22px 0; font-size:12px; flex-wrap:wrap; gap:10px; color:#7C878C;}
+  .footer-bottom a:hover{ color:var(--white);}
+
+  /* ===== WHATSAPP FLOAT ===== */
+  .float-contact{
+    position:fixed; bottom:24px; right:24px; z-index:60;
+    width:56px; height:56px; border-radius:50%; background:#25D366; color:var(--white);
+    display:flex; align-items:center; justify-content:center; box-shadow:0 10px 26px rgba(0,0,0,0.3);
+    font-size:26px; transition:transform .15s ease;
+  }
+  .float-contact:hover{ transform:scale(1.08);}
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 980px){
+    .hero .wrap{ grid-template-columns:1fr; padding-top:40px;}
+    .hero-visual{ order:-1; margin-bottom:10px;}
+    .onsite .grid{ grid-template-columns:1fr;}
+    .course-grid{ grid-template-columns:repeat(2,1fr);}
+    .test-grid, .blog-grid{ grid-template-columns:repeat(2,1fr);}
+    .footer-grid{ grid-template-columns:1fr 1fr;}
+    .process-strip{ flex-wrap:wrap;}
+    .process-step{ flex:1 1 50%; border-bottom:1px solid var(--line);}
+  }
+  @media (max-width: 760px){
+    nav.primary{ display:none;}
+    .menu-toggle{ display:block;}
+    .cta-header .btn-outline{ display:none;}
+    .course-grid{ grid-template-columns:1fr;}
+    .test-grid, .blog-grid{ grid-template-columns:1fr;}
+    .footer-grid{ grid-template-columns:1fr 1fr; gap:30px;}
+    .hero-stats{ gap:0;}
+    .hero-stats .stat{ padding-right:20px; margin-right:20px;}
+    .topbar-links{ display:none;}
+    .cta-band .wrap{ flex-direction:column; align-items:flex-start;}
+  }
+  @media (max-width:480px){
+    .footer-grid{ grid-template-columns:1fr;}
+  }
+
+  /* Mobile nav drawer */
+  .mobile-nav{
+    display:none; position:fixed; inset:0; background:var(--ink); color:var(--white); z-index:100;
+    padding:24px; overflow-y:auto;
+  }
+  .mobile-nav.open{ display:block;}
+  .mobile-nav .close-btn{ background:none; border:1px solid var(--line-light); color:var(--white); width:40px; height:40px; border-radius:50%; margin-bottom:30px;}
+  .mobile-nav ul{ display:flex; flex-direction:column; gap:4px;}
+  .mobile-nav > ul > li > a{ font-family:var(--disp); font-size:22px; padding:14px 0; display:block; border-bottom:1px solid var(--line-light);}
+  .mobile-nav .sub{ padding-left:14px; display:flex; flex-direction:column;}
+  .mobile-nav .sub a{ font-size:14px !important; font-family:var(--body) !important; padding:9px 0 !important; color:#B9C1C4; border-bottom:none !important;}
+  .mobile-nav .ctas{ margin-top:24px; display:flex; flex-direction:column; gap:12px;}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="topbar-links">
+      <a href="tel:+923355033004">📞 0335 5033004</a>
+      <a href="https://wa.me/923355033004">💬 WhatsApp</a>
+    </div>
+    <span class="topbar-tag">ACCREDITED · NFPA / ISO / OSHA / IOSH RECOGNIZED</span>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap nav-row">
+    <a href="#top" class="logo">
+      <span class="mark">PS</span>
+      <span class="name-block">
+        Professional Safety
+        <small>Training &amp; Consultancy</small>
+      </span>
+    </a>
+
+    <nav class="primary">
+      <ul>
+        <li><a href="#top">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li>
+          <a href="#courses">Training <span class="caret">▾</span></a>
+          <div class="dropdown">
+            <a href="#courses">Accredited Training <span class="tag">All</span></a>
+            <a href="#courses" data-filter="nfpa">NFPA — Fire &amp; Electrical <span class="tag">USA</span></a>
+            <a href="#courses" data-filter="iso">ISO Lead Auditor <span class="tag">UK</span></a>
+            <a href="#courses" data-filter="osha">OSHA / NASP <span class="tag">USA</span></a>
+            <a href="#courses" data-filter="iosh">IOSH Managing Safely <span class="tag">UK</span></a>
+            <a href="#courses" data-filter="safqual">SafQual Qualifications <span class="tag">UK</span></a>
+          </div>
+        </li>
+        <li><a href="#onsite">Consultancy</a></li>
+        <li><a href="#testimonials">Insights</a></li>
+        <li><a href="#register">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="cta-header">
+      <a href="#register" class="btn btn-outline">Get a Quote</a>
+      <a href="#courses" class="btn btn-amber">Browse Courses</a>
+      <button class="menu-toggle" aria-label="Open menu" id="menuToggle">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-nav" id="mobileNav">
+  <button class="close-btn" id="closeMenu">✕</button>
+  <ul>
+    <li><a href="#top">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#courses">Training</a>
+      <div class="sub">
+        <a href="#courses">NFPA — Fire &amp; Electrical</a>
+        <a href="#courses">ISO Lead Auditor</a>
+        <a href="#courses">OSHA / NASP</a>
+        <a href="#courses">IOSH Managing Safely</a>
+        <a href="#courses">SafQual Qualifications</a>
+      </div>
+    </li>
+    <li><a href="#onsite">Consultancy</a></li>
+    <li><a href="#testimonials">Insights</a></li>
+    <li><a href="#register">Contact</a></li>
+  </ul>
+  <div class="ctas">
+    <a href="#register" class="btn btn-outline-light">Get a Quote</a>
+    <a href="#courses" class="btn btn-amber">Browse Courses</a>
+  </div>
+</div>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-copy">
+        <div class="eyebrow" style="color:#E8A33D;">Certified HSE Training Institute</div>
+        <h1>Get certified.<br>Get compliant.<br><em>Get hired.</em></h1>
+        <p class="lede">We train safety officers, auditors and engineers on internationally accredited HSE programs — delivered on-site, in our labs, or live online — built for real workplaces, not just exams.</p>
+        <div class="hero-ctas">
+          <a href="#courses" class="btn btn-amber">View Course Catalog</a>
+          <a href="#register" class="btn btn-outline-light">Talk to an Advisor</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><b>3,200+</b><span>Professionals Certified</span></div>
+          <div class="stat"><b>07</b><span>Global Accrediting Bodies</span></div>
+          <div class="stat"><b>96%</b><span>Exam Pass Rate</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="cert-card">
+          <div class="top-row">
+            <div>
+              <h3>NFPA 70E®</h3>
+              <div class="cert-meta">CERT-ID · SO-2026-00417</div>
+            </div>
+            <div class="stamp"><div class="stamp-inner"><b>Verified</b><span>Accredited</span></div></div>
+          </div>
+          <div class="cert-bar"><i></i></div>
+          <div class="cert-foot"><span>Module 04 / 05</span><span>82% Complete</span></div>
+        </div>
+        <div class="float-badge b1">✓ Accredited Provider</div>
+        <div class="float-badge b2">On-Site Available</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="partners">
+    <div class="wrap">
+      <span class="label">Accredited &amp; Recognized By</span>
+      <div class="partner-logos">
+        <span>NFPA</span><span>PECB</span><span>IOSH</span><span>ProQual</span><span>SafQual</span><span>HABC</span><span>NASP</span>
+      </div>
+    </div>
+  </div>
+
+  <section id="courses">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Course Catalog</div>
+          <h2>Accredited training, built for the field</h2>
+        </div>
+        <p>Every program is mapped to an internationally recognized body — so your certificate holds up anywhere you take it.</p>
+      </div>
+
+      <div class="filters" id="filterBar">
+        <button class="filter-btn active" data-filter="all">All Courses</button>
+        <button class="filter-btn" data-filter="nfpa">NFPA</button>
+        <button class="filter-btn" data-filter="iso">ISO Lead Auditor</button>
+        <button class="filter-btn" data-filter="osha">OSHA / NASP</button>
+        <button class="filter-btn" data-filter="iosh">IOSH</button>
+        <button class="filter-btn" data-filter="safqual">SafQual</button>
+      </div>
+
+      <div class="course-grid" id="courseGrid">
+        <!-- NFPA -->
+        <div class="course-card" data-cat="nfpa">
+          <div class="badge-row"><span class="provider-pill">NFPA · USA</span><span class="seal">✓</span></div>
+          <h3>NFPA 70E® — Electrical Safety in the Workplace</h3>
+          <div class="course-meta"><span>⏱ 4 Days</span><span>👥 Limited Seats</span></div>
+          <a href="courses/nfpa-70e-electrical-safety.html" class="go">View Course</a>
+        </div>
+        <div class="course-card" data-cat="nfpa">
+          <div class="badge-row"><span class="provider-pill">NFPA · USA</span><span class="seal">✓</span></div>
+          <h3>NFPA 25 — Water-Based Fire Protection ITM</h3>
+          <div class="course-meta"><span>⏱ 3 Days</span><span>👥 Limited Seats</span></div>
+          <a href="courses/nfpa-25-water-based-fire-protection.html" class="go">View Course</a>
+        </div>
+        <div class="course-card" data-cat="nfpa">
+          <div class="badge-row"><span class="provider-pill">NFPA · USA</span><span class="seal">✓</span></div>
+          <h3>Certified Fire Protection Specialist (CFPS)</h3>
+          <div class="course-meta"><span>⏱ 8 Days</span><span>👥 Limited Seats</span></div>
+          <a href="courses/cfps-certified-fire-protection-specialist.html" class="go">View Course</a>
+        </div>
+
+        <!-- ISO -->
+        <div class="course-card" data-cat="iso">
+          <div class="badge-row"><span class="provider-pill">CQI IRCA · UK</span><span class="seal">✓</span></div>
+          <h3>ISO 45001:2018 OHSMS Lead Auditor</h3>
+          <div class="course-meta"><span>⏱ 6 Days</span><span>🎓 40 Credit Hrs</span></div>
+          <a href="courses/iso-45001-ohsms-lead-auditor.html" class="go">View Course</a>
+        </div>
+        <div class="course-card" data-cat="iso">
+          <div class="badge-row"><span class="provider-pill">CQI IRCA · UK</span><span class="seal">✓</span></div>
+          <h3>ISO 14001:2026 EMS Lead Auditor</h3>
+          <div class="course-meta"><span>⏱ 6 Days</span><span>🎓 40 Credit Hrs</span></div>
+          <a href="courses/iso-14001-ems-lead-auditor.html" class="go">View Course</a>
+        </div>
+        <div class="course-card" data-cat="iso">
+          <div class="badge-row"><span class="provider-pill">CQI IRCA · UK</span><span class="seal">✓</span></div>
+          <h3>ISO 9001:2015 QMS Lead Auditor</h3>
+          <div class="course-meta"><span>⏱ 6 Days</span><span>🎓 40 Credit Hrs</span></div>
+          <a href="courses/iso-9001-qms-lead-auditor.html" class="go">View Course</a>
+        </div>
+
+        <!-- OSHA / NASP -->
+        <div class="course-card" data-cat="osha">
+          <div class="badge-row"><span class="provider-pill">NASP · USA</span><span class="seal">✓</span></div>
+          <h3>OSHA 30-Hour General Industry</h3>
+          <div class="course-meta"><span>⏱ 4 Days</span><span>🎓 30 Credit Hrs</span></div>
+          <a href="courses/osha-30-hour-general-industry.html" class="go">View Course</a>
+        </div>
+        <div class="course-card" data-cat="osha">
+          <div class="badge-row"><span class="provider-pill">NASP · USA</span><span class="seal">✓</span></div>
+          <h3>Confined Space Entry</h3>
+          <div class="course-meta"><span>⏱ 1 Day</span><span>👥 Limited Seats</span></div>
+          <a href="courses/confined-space-entry.html" class="go">View Course</a>
+        </div>
+        <div class="course-card" data-cat="osha">
+          <div class="badge-row"><span class="provider-pill">NASP · USA</span><span class="seal">✓</span></div>
+          <h3>HAZWOPER Awareness</h3>
+          <div class="course-meta"><span>⏱ 1 Day</span><span>👥 Limited Seats</span></div>
+          <a href="courses/hazwoper-awareness.html" class="go">View Course</a>
+        </div>
+
+        <!-- IOSH -->
+        <div class="course-card" data-cat="iosh">
+          <div class="badge-row"><span class="provider-pill">IOSH · UK</span><span class="seal">✓</span></div>
+          <h3>IOSH Managing Safely</h3>
+          <div class="course-meta"><span>⏱ 4 Days</span><span>🎓 24 Credit Hrs</span></div>
+          <a href="courses/iosh-managing-safely.html" class="go">View Course</a>
+        </div>
+        <div class="course-card" data-cat="iosh">
+          <div class="badge-row"><span class="provider-pill">HABC · UK</span><span class="seal">✓</span></div>
+          <h3>IADT / Train the Trainer (Level 3)</h3>
+          <div class="course-meta"><span>⏱ 3 Days</span><span>👥 Limited Seats</span></div>
+          <a href="courses/iadt-train-the-trainer.html" class="go">View Course</a>
+        </div>
+
+        <!-- SafQual -->
+        <div class="course-card" data-cat="safqual">
+          <div class="badge-row"><span class="provider-pill">SafQual · UK</span><span class="seal">✓</span></div>
+          <h3>Safety Officer Course</h3>
+          <div class="course-meta"><span>⏱ 1 Month</span><span>👥 Limited Seats</span></div>
+          <a href="courses/safety-officer-course.html" class="go">View Course</a>
+        </div>
+        <div class="course-card" data-cat="safqual">
+          <div class="badge-row"><span class="provider-pill">SafQual · UK</span><span class="seal">✓</span></div>
+          <h3>Fire Watcher Course</h3>
+          <div class="course-meta"><span>⏱ 1 Day</span><span>👥 Limited Seats</span></div>
+          <a href="courses/fire-watcher-course.html" class="go">View Course</a>
+        </div>
+      </div>
+
+      <div class="show-more-wrap">
+        <a href="#register" class="btn btn-outline">See Full Catalog (24 Programs)</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="onsite" class="onsite">
+    <div class="wrap grid">
+      <div>
+        <div class="eyebrow" style="color:#F2C879;">Train At Your Location</div>
+        <h2>We bring accredited training to your site</h2>
+        <p class="lede">For teams of 10 or more, on-site delivery is faster and more cost-effective than sending staff off-site — with content customized to your actual operations.</p>
+        <a href="#register" class="btn btn-amber">Request a Quote</a>
+      </div>
+      <div class="benefit-grid">
+        <div class="benefit"><span class="num">01</span><div><b>Save Money</b><span>Cut travel &amp; accommodation costs for groups.</span></div></div>
+        <div class="benefit"><span class="num">02</span><div><b>Flexible Schedule</b><span>Sessions built around your shift patterns.</span></div></div>
+        <div class="benefit"><span class="num">03</span><div><b>Group Training</b><span>Consistent standards across every team member.</span></div></div>
+        <div class="benefit"><span class="num">04</span><div><b>Customized Content</b><span>Scenarios drawn from your own site risks.</span></div></div>
+        <div class="benefit"><span class="num">05</span><div><b>On-Site or Online</b><span>In-person, hybrid, or live web conferencing.</span></div></div>
+        <div class="benefit"><span class="num">06</span><div><b>Earn a Certificate</b><span>Every attendee leaves accredited and exam-ready.</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">How Enrollment Works</div>
+          <h2>From inquiry to certificate</h2>
+        </div>
+      </div>
+      <div class="process-strip">
+        <div class="process-step"><span class="step-tag">STEP 01</span><h4>Choose a Program</h4><p>Filter by accrediting body, duration, or your industry's compliance needs.</p></div>
+        <div class="process-step"><span class="step-tag">STEP 02</span><h4>Reserve a Seat</h4><p>Register online or speak to an advisor about group and on-site options.</p></div>
+        <div class="process-step"><span class="step-tag">STEP 03</span><h4>Train &amp; Assess</h4><p>Attend in-person, on-site, or live online with hands-on practical modules.</p></div>
+        <div class="process-step"><span class="step-tag">STEP 04</span><h4>Get Certified</h4><p>Receive an internationally recognized certificate, verifiable online.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="testimonials" class="testimonials">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow" style="color:#E8A33D;">From Our Learners</div>
+          <h2 style="color:#fff;">Trusted by safety teams across the industry</h2>
+        </div>
+      </div>
+      <div class="test-grid">
+        <div class="test-card">
+          <div class="quote-mark">”</div>
+          <p>The instructors clearly work in the field — every case study came from a real site, not a textbook.</p>
+          <div class="test-person"><div class="avatar">AH</div><div><b>Ahmed H.</b><span>HSE Officer, Manufacturing</span></div></div>
+        </div>
+        <div class="test-card">
+          <div class="quote-mark">”</div>
+          <p>On-site delivery meant our whole shift got certified without losing a week of production.</p>
+          <div class="test-person"><div class="avatar">SK</div><div><b>Sana K.</b><span>Plant Manager, Energy</span></div></div>
+        </div>
+        <div class="test-card">
+          <div class="quote-mark">”</div>
+          <p>Straightforward registration, clear scheduling, and a certificate I could verify online the same week.</p>
+          <div class="test-person"><div class="avatar">RB</div><div><b>Raza B.</b><span>Compliance Lead, Construction</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Latest Insights</div>
+          <h2>Guides from the field</h2>
+        </div>
+        <p>Practical reading on compliance, audits, and workplace safety.</p>
+      </div>
+      <div class="blog-grid">
+        <div class="blog-card">
+          <div class="blog-thumb"><span class="blog-cat">Risk Assessment</span></div>
+          <div class="blog-body"><span class="date">July 2026</span><h3>How to Conduct a Workplace Risk Assessment</h3></div>
+        </div>
+        <div class="blog-card">
+          <div class="blog-thumb"><span class="blog-cat">ISO</span></div>
+          <div class="blog-body"><span class="date">July 2026</span><h3>ISO Certifications for IT Companies, Explained</h3></div>
+        </div>
+        <div class="blog-card">
+          <div class="blog-thumb"><span class="blog-cat">Food Safety</span></div>
+          <div class="blog-body"><span class="date">June 2026</span><h3>ISO 22000 vs HACCP: What's the Difference?</h3></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="wrap">
+      <h2>Ready to get your team certified?</h2>
+      <div class="cta-band-actions">
+        <a href="tel:+923355033004" class="btn" style="background:var(--ink); color:#fff;">Call an Advisor</a>
+        <a href="#register" class="btn" style="background:#fff; color:var(--ink);">Request a Quote</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="register" class="reg-section">
+    <div class="wrap reg-grid">
+      <div class="reg-side">
+        <div class="stamp"><div class="stamp-inner"><b>Verified</b><span>Accredited</span></div></div>
+        <div class="eyebrow">Enroll Now</div>
+        <h2>Register your interest</h2>
+        <p>Fill out the form and one of our training advisors will get back to you with schedule, fee, and group-training options — usually within one business day.</p>
+        <div class="reg-contact-list">
+          <div class="reg-contact-item">
+            <span class="ic">📍</span>
+            <div><b>Visit Us</b><span>Plot # 05, Al-Mansoor Market, St 12, G-8/1, Islamabad, 44000</span></div>
+          </div>
+          <div class="reg-contact-item">
+            <span class="ic">📞</span>
+            <div><b>Call or WhatsApp</b><a href="tel:+923355033004">0335 5033004</a></div>
+          </div>
+          <div class="reg-contact-item">
+            <span class="ic">🕐</span>
+            <div><b>Office Hours</b><span>Mon–Sat, 9 AM – 5 PM</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reg-form-card">
+        <form name="registration" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="registrationForm">
+          <input type="hidden" name="form-name" value="registration">
+          <p class="form-honeypot"><label>Don't fill this out: <input name="bot-field"></label></p>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="fullName">Full Name</label>
+              <input type="text" id="fullName" name="fullName" required placeholder="e.g. Ahmed Hassan">
+            </div>
+            <div class="form-field">
+              <label for="phone">Phone / WhatsApp</label>
+              <input type="tel" id="phone" name="phone" required placeholder="03XX XXXXXXX">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" required placeholder="you@email.com">
+            </div>
+            <div class="form-field">
+              <label for="city">City</label>
+              <input type="text" id="city" name="city" placeholder="e.g. Islamabad">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field full">
+              <label for="course">Course of Interest</label>
+              <select id="course" name="course" required>
+                <option value="">Select a course</option>
+                <option value="NFPA 70E — Electrical Safety in the Workplace">NFPA 70E® — Electrical Safety in the Workplace</option>
+                <option value="NFPA 25 — Water-Based Fire Protection ITM">NFPA 25 — Water-Based Fire Protection ITM</option>
+                <option value="Certified Fire Protection Specialist (CFPS)">Certified Fire Protection Specialist (CFPS)</option>
+                <option value="ISO 45001:2018 OHSMS Lead Auditor">ISO 45001:2018 OHSMS Lead Auditor</option>
+                <option value="ISO 14001:2026 EMS Lead Auditor">ISO 14001:2026 EMS Lead Auditor</option>
+                <option value="ISO 9001:2015 QMS Lead Auditor">ISO 9001:2015 QMS Lead Auditor</option>
+                <option value="OSHA 30-Hour General Industry">OSHA 30-Hour General Industry</option>
+                <option value="Confined Space Entry">Confined Space Entry</option>
+                <option value="HAZWOPER Awareness">HAZWOPER Awareness</option>
+                <option value="IOSH Managing Safely">IOSH Managing Safely</option>
+                <option value="IADT / Train the Trainer (Level 3)">IADT / Train the Trainer (Level 3)</option>
+                <option value="Safety Officer Course">Safety Officer Course</option>
+                <option value="Fire Watcher Course">Fire Watcher Course</option>
+                <option value="Not sure / Need advice">Not sure / Need advice</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field full">
+              <label for="message">Message (optional)</label>
+              <textarea id="message" name="message" placeholder="Group size, preferred dates, on-site training, or any questions..."></textarea>
+            </div>
+          </div>
+
+          <div class="form-submit-row">
+            <button type="submit" class="btn btn-amber">Submit Registration</button>
+            <span class="form-note">We'll respond within one business day.</span>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-grid">
+    <div class="footer-about">
+      <div class="footer-logo"><span class="mark" style="background:var(--amber); color:var(--ink); width:32px; height:32px; font-size:11px; display:flex; align-items:center; justify-content:center; border-radius:50%;">PS</span> Professional Safety Training &amp; Consultancy</div>
+      <p>An accredited HSE training and consultancy provider, partnered with NFPA, IOSH, SafQual, ProQual, HABC and NASP to deliver internationally recognized certifications.</p>
+      <div class="footer-social">
+        <a href="#" aria-label="Facebook">FB</a>
+        <a href="#" aria-label="LinkedIn">IN</a>
+        <a href="#" aria-label="Instagram">IG</a>
+        <a href="#" aria-label="YouTube">YT</a>
+      </div>
+    </div>
+    <div>
+      <h5>Training</h5>
+      <ul>
+        <li><a href="#courses">NFPA Programs</a></li>
+        <li><a href="#courses">ISO Lead Auditor</a></li>
+        <li><a href="#courses">OSHA / NASP</a></li>
+        <li><a href="#courses">IOSH Managing Safely</a></li>
+        <li><a href="#courses">SafQual Courses</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Company</h5>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#onsite">Consultancy</a></li>
+        <li><a href="#">Accreditations</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Verify Certificate</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Contact</h5>
+      <ul>
+        <li>Plot # 05, Al-Mansoor Market,<br>St 12, G-8/1, Islamabad, 44000</li>
+        <li><a href="tel:+923355033004">0335 5033004</a></li>
+        <li><a href="https://wa.me/923355033004">WhatsApp Us</a></li>
+        <li>Mon–Sat, 9 AM – 5 PM</li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>© 2026 Professional Safety Training &amp; Consultancy — All rights reserved.</span>
+    <span><a href="#">Privacy Policy</a> · <a href="#">Terms</a></span>
+  </div>
+</footer>
+
+<a href="https://wa.me/923355033004" class="float-contact" aria-label="Chat on WhatsApp">💬</a>
+
+<script>
+  // Mobile menu
+  const menuToggle = document.getElementById('menuToggle');
+  const mobileNav = document.getElementById('mobileNav');
+  const closeMenu = document.getElementById('closeMenu');
+  menuToggle.addEventListener('click', () => mobileNav.classList.add('open'));
+  closeMenu.addEventListener('click', () => mobileNav.classList.remove('open'));
+  mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileNav.classList.remove('open')));
+
+  // Course filters
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const cards = document.querySelectorAll('.course-card');
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.filter;
+      cards.forEach(c => {
+        c.style.display = (f === 'all' || c.dataset.cat === f) ? 'flex' : 'none';
+      });
+    });
+  });
+
+  // Dropdown filter links also drive the grid + scroll
+  document.querySelectorAll('.dropdown a[data-filter]').forEach(link => {
+    link.addEventListener('click', (e) => {
+      const f = link.dataset.filter;
+      const targetBtn = document.querySelector('.filter-btn[data-filter="'+f+'"]');
+      if(targetBtn) targetBtn.click();
+    });
+  });
+
+  // Preselect course in registration form when arriving via ?course=slug
+  (function(){
+    const params = new URLSearchParams(window.location.search);
+    const slug = params.get('course');
+    if(!slug) return;
+    const slugToTitle = {
+      "nfpa-70e-electrical-safety": "NFPA 70E — Electrical Safety in the Workplace",
+      "nfpa-25-water-based-fire-protection": "NFPA 25 — Water-Based Fire Protection ITM",
+      "cfps-certified-fire-protection-specialist": "Certified Fire Protection Specialist (CFPS)",
+      "iso-45001-ohsms-lead-auditor": "ISO 45001:2018 OHSMS Lead Auditor",
+      "iso-14001-ems-lead-auditor": "ISO 14001:2026 EMS Lead Auditor",
+      "iso-9001-qms-lead-auditor": "ISO 9001:2015 QMS Lead Auditor",
+      "osha-30-hour-general-industry": "OSHA 30-Hour General Industry",
+      "confined-space-entry": "Confined Space Entry",
+      "hazwoper-awareness": "HAZWOPER Awareness",
+      "iosh-managing-safely": "IOSH Managing Safely",
+      "iadt-train-the-trainer": "IADT / Train the Trainer (Level 3)",
+      "safety-officer-course": "Safety Officer Course",
+      "fire-watcher-course": "Fire Watcher Course"
+    };
+    const title = slugToTitle[slug];
+    const select = document.getElementById('course');
+    if(title && select){
+      select.value = title;
+    }
+  })();
+</script>
+
+</body>
+</html>
